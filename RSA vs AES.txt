@@ -1,0 +1,23 @@
+RSA vs AES — Performance & Use-case Comparison
+
+1. Overview
+RSA: an asymmetric (public-key) algorithm used for key exchange, digital signatures, and encrypting small data blocks.
+AES: a symmetric (secret-key) block cipher used for bulk data encryption (fast and efficient).
+
+2. Performance
+RSA operations (2048-bit) are computationally expensive compared to AES.
+AES-256 encrypts large data quickly and is suitable for encrypting files and streams.
+Typical approach: use RSA to encrypt an AES session key (hybrid cryptography). This minimizes RSA use.
+
+3. Use-cases
+RSA: secure key distribution, digital signatures, certificate systems (TLS).
+AES: bulk encryption of files, disk encryption, secure channels once keys are established.
+
+4. Strengths & Weaknesses
+RSA Strengths: key management for public distribution, signature capability.
+RSA Weaknesses: slow for large data; cannot directly encrypt large files reliably without hybrid approach.
+AES Strengths: very fast, secure for bulk encryption, minimal memory/CPU overhead.
+AES Weaknesses: symmetric key must be securely shared (hence RSA or other KEX).
+
+5. Lab conclusion
+For real systems, use AES for data + RSA (or ECDH) for key exchange (hybrid). This balances performance and security.

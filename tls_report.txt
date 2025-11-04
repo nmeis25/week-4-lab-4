@@ -1,0 +1,28 @@
+TLS Inspection Report
+Target: www.google.com
+
+
+TLS Version: 1.3
+Cipher Suite: TLS_AES_256_GCM_SHA384
+Key Exchange: ECDHE
+Certificate Algorithm: RSA 2048-bit, SHA256
+Certificate Issuer: Google Trust Services LLC, CN=GTS Root R1
+Validity: Oct 13 08:39:41 2025 GMT – Jan 5 08:39:41 2026 GMT
+Verification: OK
+
+MITM Protection:
+Valid certificate chain signed by trusted CA
+Hostname validation via CN/SAN
+Forward secrecy (ECDHE)
+Encrypted handshake integrity checks
+Prevents eavesdropping and data tampering
+
+Captured Evidence:
+Client Hello (Wireshark) → Offered cipher suites
+Server Hello (Wireshark) → Cipher suite selected
+Certificate (OpenSSL output) → Verified, SHA256 with RSA
+
+Conclusion:
+TLS 1.3 provides confidentiality, authentication, and integrity.
+The handshake securely negotiates ephemeral session keys, ensuring
+forward secrecy and resistance to MITM attacks.
